@@ -1,0 +1,11 @@
+project: savantenvs/picoruby
+target: load-irep
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/load-irep/testsuite
+
+cmds:
+  - cmd: /mayhem/build/mayhem/load_irep @@
+    afl: true
+    timeout: 5

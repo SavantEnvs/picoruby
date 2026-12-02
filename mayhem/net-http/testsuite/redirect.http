@@ -1,0 +1,4 @@
+HTTP/1.0 301 Moved Permanently
+Location: http://example.com/
+X-A:
+

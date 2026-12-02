@@ -1,0 +1,11 @@
+project: savantenvs/picoruby
+target: mrbc-compile
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mrbc-compile/testsuite
+
+cmds:
+  - cmd: /mayhem/build/fuzz/bin/mrbc -o out.mrb @@
+    afl: true
+    timeout: 5

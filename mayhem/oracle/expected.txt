@@ -1,0 +1,35 @@
+json.parse	{"a" => [1, 2.5, "x", nil, true], "b" => {"c" => -3}}
+json.generate	"{\"k\":[1,\"two\",null,false,1.5]}"
+json.error	"rejected"
+yaml.load	{"a" => 1, "b" => ["x", "y"], "c" => {"d" => 2.5}}
+yaml.dump	{"n" => [1, 2], "s" => "t"}
+marshal.load	[1, "a"]
+marshal.round	[1, "s", :sym, {"h" => 2.5}, nil, true]
+regexp.match	["42-abc", "42", "abc", "id "]
+regexp.scan	["1", "22", "333"]
+regexp.gsub	"hellO wORld"
+regexp.split	["a", "b", "", "c"]
+pack.unpack	[1, 515, 4294967044]
+pack.pack	[65, 66, 1, 2, 255, 255, 255, 255]
+pack.base64	["hello", "hi"]
+time.at	[2023, 11, 14, 22, 13, 20, 2]
+time.int64	2100
+time.utc	1709251199
+time.arith	130
+sprintf	"03.14|ab  |ff|+7|10|101|1.234568e+04"
+string.format	"n=42"
+mrbc.bytecode	[55, "fib", 6]
+http.parse	["1.1", "200", "OK", "text/plain", "hello\r\nworld", true]
+http.bad	"rejected"
+sandbox.file_open_w	blocked
+sandbox.file_new	blocked
+sandbox.file_write	blocked
+sandbox.file_delete	blocked
+sandbox.file_rename	blocked
+sandbox.dir_mkdir	blocked
+sandbox.dir_chdir	blocked
+sandbox.io_sysopen	blocked
+sandbox.io_popen	blocked
+sandbox.backtick	blocked
+sandbox.kernel_open	blocked
+sandbox.compute	[7, 14, 21]

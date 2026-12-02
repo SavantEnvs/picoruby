@@ -1,0 +1,15 @@
+project: savantenvs/picoruby
+target: picoruby-script
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/picoruby-script/testsuite
+
+cmds:
+  # The input is arbitrary Ruby. drivers/sandbox.rb (loaded first with -r) removes the
+  # File/Dir/IO constructors and class methods and Kernel#`/open, so no input can write,
+  # delete, rename or chdir on the filesystem and leave state for the next input.
+  # mayhem-lint: ok-image-path — sandbox.rb is a read-only INPUT the target reads, not an output
+  - cmd: /mayhem/build/fuzz/bin/picoruby -r /mayhem/mayhem/drivers/sandbox.rb @@
+    afl: true
+    timeout: 5

@@ -1,0 +1,12 @@
+project: savantenvs/picoruby
+target: yaml
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/yaml/testsuite
+
+cmds:
+  # mayhem-lint: ok-image-path — the driver script is a read-only INPUT the target reads, not an output
+  - cmd: /mayhem/build/fuzz/bin/picoruby /mayhem/mayhem/drivers/yaml.rb @@
+    afl: true
+    timeout: 5
